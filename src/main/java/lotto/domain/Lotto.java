@@ -1,5 +1,8 @@
 package lotto.domain;
 
+import lotto.constants.ErrorMessage;
+import lotto.constants.LottoConstants;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,20 +16,34 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+        validateSize(numbers);
+        validateDuplicates(numbers);
+        validateRange(numbers);
+    }
+
+    private void validateSize(List<Integer> numbers) {
+        if (numbers.size() != LottoConstants.LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_SIZE.getMessage());
         }
     }
 
-    // 중복된 숫자 확인
-    private boolean hasDuplicate(List<Integer> numbers) {
-        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
-        return uniqueNumbers.size() != numbers.size();
+    private void validateDuplicates(List<Integer> numbers) {
+        Set<Integer> uniqueNumbers = new HashSet<>();
+        if (uniqueNumbers.size() != numbers.size()) {
+            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUMBER.getMessage());
+        }
     }
 
-    // 1~45를 벗어나는지 확인
-    private boolean isOutOfRange(List<Integer> numbers) {
-        return numbers.stream().anyMatch(number -> number < 1 || number > 45);
+    private void validateRange(List<Integer> numbers) {
+        for (Integer number : numbers) {
+            validateNubmerRange(number);
+        }
+    }
+
+    private void validateNubmerRange(Integer number) {
+        if (number < LottoConstants.LOTTO_NUMBER_MIN || number > LottoConstants.LOTTO_NUMBER_MAX) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_NUMBER_RANGE.getMessage());
+        }
     }
 
     // 주어진 숫자가 로또 번호 내에 포함되는지 확인
