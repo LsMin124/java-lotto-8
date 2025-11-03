@@ -25,6 +25,8 @@ public class OutputView {
 
         Stream.of(Rank.FIFTH, Rank.FOURTH, Rank.THIRD, Rank.SECOND, Rank.FIRST)
                 .forEach(rank -> printRankResult(rank, results));
+
+        printROI(statisticsDTO.roi());
     }
 
     private static void printRankResult(Rank rank, Map<Rank, Integer> results) {
