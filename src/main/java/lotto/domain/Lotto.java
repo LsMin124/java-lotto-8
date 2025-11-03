@@ -28,7 +28,7 @@ public class Lotto {
     }
 
     private void validateDuplicates(List<Integer> numbers) {
-        Set<Integer> uniqueNumbers = new HashSet<>();
+        Set<Integer> uniqueNumbers = new HashSet<>(numbers);
         if (uniqueNumbers.size() != numbers.size()) {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUMBER.getMessage());
         }
