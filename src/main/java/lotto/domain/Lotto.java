@@ -36,11 +36,11 @@ public class Lotto {
 
     private void validateRange(List<Integer> numbers) {
         for (Integer number : numbers) {
-            validateNubmerRange(number);
+            validateNumberRange(number);
         }
     }
 
-    private void validateNubmerRange(Integer number) {
+    private void validateNumberRange(Integer number) {
         if (number < LottoConstants.LOTTO_NUMBER_MIN || number > LottoConstants.LOTTO_NUMBER_MAX) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_NUMBER_RANGE.getMessage());
         }

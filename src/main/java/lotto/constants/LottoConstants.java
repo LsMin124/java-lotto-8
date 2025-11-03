@@ -8,6 +8,6 @@ public class LottoConstants {
     public static final int LOTTO_NUMBER_COUNT = 6;
     public static final int LOTTO_PRICE = 1_000;
 
-    public static final String ERROR_PREFIX = "[ERROR]";
+    public static final String ERROR_PREFIX = "[ERROR] ";
     public static final String COMMA_DELIMITER = ",";
 }
